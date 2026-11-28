@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>English Skills Practice (A2–B1) - THCS</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+
+<body>
+  <header class="hero">
+    <div class="container">
+      <h1>English Skills Practice</h1>
+      <p>Ôn luyện 4 kỹ năng Nghe – Nói – Đọc – Viết • Trình độ A2–B1 • THCS</p>
+      <a class="btn primary" href="#skills">Bắt đầu ôn tập</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="skills" class="grid">
+      <!-- Listening -->
+      <article class="card">
+        <h2>🎧 Listening</h2>
+        <p class="desc">Nghe đoạn ngắn và chọn đáp án đúng.</p>
+
+        <div class="lesson">
+          <div class="meta">
+            <span class="tag">A2–B1</span>
+            <span class="tag">Multiple choice</span>
+          </div>
+
+          <p class="q-title">Câu hỏi 1: What is the topic?</p>
+
+          <!-- Placeholder audio -->
+          <audio controls class="audio">
+            <source src="assets/audio/listening1.mp3" type="audio/mpeg">
+            Trình duyệt không hỗ trợ audio hoặc thiếu file. (Bạn thay file mp3 sau)
+          </audio>
+
+          <form class="quiz" data-quiz="listen1">
+            <label class="option">
+              <input type="radio" name="q1" value="a">
+              A. School timetable
+            </label>
+            <label class="option">
+              <input type="radio" name="q1" value="b">
+              B. Family activities
+            </label>
+            <label class="option">
+              <input type="radio" name="q1" value="c">
+              <strong>C</strong>. Hobbies
+            </label>
+
+            <button class="btn check" type="button" onclick="checkQuiz('listen1')">Nộp đáp án</button>
+            <p class="result" id="res-listen1"></p>
+          </form>
+        </div>
+      </article>
+
+      <!-- Speaking -->
+      <article class="card">
+        <h2>🗣️ Speaking</h2>
+        <p class="desc">Thực hành hội thoại theo gợi ý, tự ghi âm hoặc nói trước lớp.</p>
+
+        <div class="lesson">
+          <div class="meta">
+            <span class="tag">Speaking prompts</span>
+            <span class="tag">Role-play</span>
+          </div>
+
+          <p class="q-title">Chủ đề: My Daily Routine</p>
+          <ul class="list">
+            <li><strong>Warm-up:</strong> What time do you get up?</li>
+            <li><strong>Answer:</strong> I usually get up at ____.</li>
+            <li><strong>Follow-up:</strong> What do you do after school?</li>
+          </ul>
+
+          <div class="prompt-box">
+            <p class="small"><strong>Mẫu bài nói (tham khảo):</strong></p>
+            <p>
+              I usually get up at 6:30. After breakfast, I go to school.
+              In the evening, I do my homework and watch TV for a short time.
+              On weekends, I play sports with my friends.
+            </p>
+          </div>
+
+          <button class="btn" type="button" onclick="toggleSpeakingForm()">Mở mẫu ghi âm</button>
+
+          <div id="speakingForm" class="hidden">
+            <p class="small"><strong>Gợi ý nộp bài:</strong> học sinh ghi âm 45–60 giây và nộp link.</p>
+            <form class="form-card" onsubmit="event.preventDefault(); saveSpeakingDraft();">
+              <label class="label">Tên học sinh</label>
+              <input class="input" type="text" id="studentName" placeholder="VD: Minh Anh" required/>
+
+              <label class="label">Link ghi âm (YouTube/Drive)</label>
+              <input class="input" type="url" id="audioLink" placeholder="https://..." />
+
+              <label class="label">Tự chấm (1–5)</label>
+              <select class="input" id="selfScore">
+                <option value="5">5 - Rất tốt</option>
+                <option value="4" selected>4 - Tốt</option>
+                <option value="3">3 - Trung bình</option>
+                <option value="2">2 - Cần cố gắng</option>
+                <option value="1">1 - Chưa đạt</option>
+              </select>
+
+              <button class="btn primary" type="submit">Lưu nháp</button>
+              <p class="result" id="speakingSaved"></p>
+            </form>
+          </div>
+        </div>
+      </article>
+
+      <!-- Reading -->
+      <article class="card">
+        <h2>📖 Reading</h2>
+        <p class="desc">Đọc ngắn và trả lời đúng/sai hoặc ngắn gọn.</p>
+
+        <div class="lesson">
+          <div class="meta">
+            <span class="tag">Reading</span>
+            <span class="tag">True/False</span>
+          </div>
+
+          <p class="q-title">Đọc đoạn văn:</p>
+          <div class="reading-text">
+            <p>
+              Hi! My name is Linh. I live in Da Nang. Every weekday, I go to school
+              by bus. School starts at 7:00 and ends at 5:00. I like English
+              because it is interesting and useful.
+            </p>
+          </div>
+
+          <form class="quiz" data-quiz="read1">
+            <p class="q-title">Câu 1: Linh lives in Da Nang.</p>
+            <label class="option">
+              <input type="radio" name="r1" value="true">
+              True
+            </label>
+            <label class="option">
+              <input type="radio" name="r1" value="false">
+              False
+            </label>
+
+            <p class="q-title">Câu 2: Linh studies English every day.</p>
+            <label class="option">
+              <input type="radio" name="r2" value="true">
+              True
+            </label>
+            <label class="option">
+              <input type="radio" name="r2" value="false">
+              False
+            </label>
+
+            <button class="btn check" type="button" onclick="checkQuiz('read1')">Nộp đáp án</button>
+            <p class="result" id="res-read1"></p>
+          </form>
+        </div>
+      </article>
+
+      <!-- Writing -->
+      <article class="card">
+        <h2>✍️ Writing</h2>
+        <p class="desc">Viết đoạn 5–8 câu theo khung A2–B1.</p>
+
+        <div class="lesson">
+          <div class="meta">
+            <span class="tag">Paragraph writing</span>
+            <span class="tag">Guided</span>
+          </div>
+
+          <p class="q-title">Viết về: A Friend</p>
+          <p class="small">Khung gợi ý:</p>
+          <ul class="list">
+            <li>He/She is ____ years old.</li>
+            <li>He/She lives in ____.</li>
+            <li>He/She likes ____.</li>
+            <li>We usually ____ together.</li>
+            <li>In the future, we want to ____.</li>
+          </ul>
+
+          <form class="form-card" onsubmit="event.preventDefault(); saveWriting();">
+            <label class="label">Bài viết của bạn</label>
+            <textarea class="textarea" id="writingText" rows="8" placeholder="Viết tối thiểu 5 câu..."></textarea>
+            <div class="rubric">
+              <p class="small"><strong>Gợi ý tự chấm:</strong></p>
+              <ul class="list">
+                <li>✓ Đủ ý (1–5)</li>
+                <li>✓ Ngữ pháp cơ bản (1–5)</li>
+                <li>✓ Từ vựng phù hợp (1–5)</li>
+                <li>✓ Chính tả & dấu câu (1–5)</li>
+              </ul>
+            </div>
+
+            <button class="btn primary" type="submit">Lưu nháp</button>
+            <p class="result" id="writingSaved"></p>
+          </form>
+        </div>
+      </article>
+    </section>
+
+    <section class="footer">
+      <p>💡 Bạn có thể tùy biến bài học, thay audio, và thêm lớp/khối học.</p>
+      <p class="small">Mẹo: Bật GitHub Pages để website chạy ngay bằng link.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
